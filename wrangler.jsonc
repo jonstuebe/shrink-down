@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shrink-down",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // The Vite plugin fills in assets.directory with the client build output.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // The big dictionary (data/dictionary.txt). Create it once with
+  // `npx wrangler d1 create shrink-down-words`, paste its id below, then load rows with
+  // `npm run seed-words -- --remote`.
+  "d1_databases": [
+    { "binding": "WORDS", "database_name": "shrink-down-words", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "routes": [
+    { "pattern": "shrink-down.jonstuebe.com", "custom_domain": true }
+  ]
+}

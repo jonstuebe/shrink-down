@@ -12,7 +12,7 @@
   // `npx wrangler d1 create shrink-down-words`, paste its id below, then load rows with
   // `npm run seed-words -- --remote`.
   "d1_databases": [
-    { "binding": "WORDS", "database_name": "shrink-down-words", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+    { "binding": "WORDS", "database_name": "shrink-down-words", "database_id": "885db19a-51d0-4042-97c5-7e96d8d4ac53", "migrations_dir": "migrations" }
   ],
   "routes": [
     { "pattern": "shrink-down.jonstuebe.com", "custom_domain": true }

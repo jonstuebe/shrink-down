@@ -6,6 +6,8 @@ interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  /** Pinned below the scrolling body, so the main action is always in view. */
+  footer?: ReactNode;
 }
 
 /** How far the sheet must be dragged down before letting go closes it. */
@@ -15,7 +17,7 @@ const DISMISS_PX = 90;
  * A bottom sheet on a native <dialog>: focus trapping, Escape to close, and an inert
  * background for free. Drag the header down to dismiss it.
  */
-export function Modal({ title, open, onClose, children, className }: ModalProps) {
+export function Modal({ title, open, onClose, children, className, footer }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ y0: number; dy: number } | null>(null);
   const titleId = useId();
@@ -79,6 +81,7 @@ export function Modal({ title, open, onClose, children, className }: ModalProps)
             </button>
           </div>
           <div className="modal-body">{children}</div>
+          {footer ? <div className="modal-footer">{footer}</div> : null}
         </>
       ) : null}
     </dialog>

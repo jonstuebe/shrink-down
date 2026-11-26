@@ -186,6 +186,8 @@ h1.plaque{margin:0;font-weight:400;font-size:inherit;min-width:0;padding-left:20
 .modal-header .grab{position:absolute;left:50%;top:7px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:var(--sheet-muted);opacity:.55}
 .modal-header h2{margin:0;font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:21px}
 .modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 22px}
+.modal-footer{flex:0 0 auto;padding:10px 16px 14px;border-top:1px solid color-mix(in srgb,var(--sheet-muted) 30%,transparent)}
+.modal-footer .push.wide{margin-top:0}
 .modal-body p{margin:0 0 10px}
 .modal-body .muted{color:var(--sheet-muted);font-size:14px}
 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding-bottom:5px}

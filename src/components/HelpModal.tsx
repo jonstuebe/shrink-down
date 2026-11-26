@@ -3,7 +3,16 @@ import { MiniRow } from './MiniRow';
 
 export function HelpModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
-    <Modal title="How to play" open={open} onClose={onClose}>
+    <Modal
+      title="How to play"
+      open={open}
+      onClose={onClose}
+      footer={
+        <button className="push red wide" type="button" onClick={onClose} data-autofocus>
+          Start playing
+        </button>
+      }
+    >
       <p>Tap a tile to take that letter out. What’s left has to be a real word, and the order of the letters never changes.</p>
       <p>
         Keep going until you’re down to a single <b>A</b> or <b>I</b>. For example:
@@ -21,9 +30,6 @@ export function HelpModal({ open, onClose }: { open: boolean; onClose: () => voi
       <p className="muted">
         Everyone gets the same word each day: shorter early in the week, longest on Sunday. Word list based on SCOWL by Kevin Atkinson.
       </p>
-      <button className="push red wide" type="button" onClick={onClose} data-autofocus>
-        Start playing
-      </button>
     </Modal>
   );
 }
